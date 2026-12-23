@@ -1,5 +1,5 @@
 const _ = require('lodash');
-const { hckFetch } = require('@hackolade/fetch');
+const { hckFetch, hckFetchAzureCoreHttpClient } = require('@hackolade/fetch');
 const async = require('async');
 const { CosmosClient } = require('@azure/cosmos');
 const gremlinHelper = require('./gremlinHelper');
@@ -456,7 +456,7 @@ const setUpDocumentClient = connectionInfo => {
 	const endpoint = getHttpsEndpoint(connectionInfo);
 	const key = connectionInfo.accountKey;
 
-	return new CosmosClient({ endpoint, key });
+	return new CosmosClient({ endpoint, key, httpClient: hckFetchAzureCoreHttpClient() });
 };
 
 async function getCollectionById(containerInstance) {

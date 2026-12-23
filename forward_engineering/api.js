@@ -9,7 +9,7 @@ module.exports = {
 	async applyToInstance(data, logger, cb, app) {
 		try {
 			logger.clear();
-			logger.log('info', data, data.hiddenKeys);
+			logger.log('info', data, 'Apply to instance', data.hiddenKeys);
 
 			if (!data.script) {
 				return cb({ message: 'Empty script' });

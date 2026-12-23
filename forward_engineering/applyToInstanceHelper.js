@@ -1,4 +1,5 @@
 const { CosmosClient, StoredProcedure, UserDefinedFunction, Trigger } = require('@azure/cosmos');
+const { hckFetchAzureCoreHttpClient } = require('@hackolade/fetch');
 const gremlin = require('gremlin');
 const _ = require('lodash');
 
@@ -8,7 +9,7 @@ const applyToInstanceHelper = () => ({
 		const endpoint = `https://${dbName}.documents.azure.com:443/`;
 		const key = connectionInfo.accountKey;
 
-		return new CosmosClient({ endpoint, key });
+		return new CosmosClient({ endpoint, key, httpClient: hckFetchAzureCoreHttpClient() });
 	},
 
 	async getGremlinClient(connectionInfo, databaseId, collection) {
