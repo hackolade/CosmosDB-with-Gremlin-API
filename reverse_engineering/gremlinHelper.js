@@ -14,7 +14,6 @@ const connect = async info => {
 };
 
 const connectToInstance = info => {
-	console.warn('>>>>>>>>>>>>>>>>>>', info);
 	return new Promise((resolve, reject) => {
 		const traversalSource = 'g';
 		const databaseName = info.database || database;
